@@ -1,4 +1,47 @@
+# Laravel
+/vendor
+/node_modules
+/public/build
+/public/hot
+/storage/*.key
+/storage/app/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/bootstrap/cache/*
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+
+# DDEV
+.ddev/.db_snapshots
+.ddev/.global_commands
+.ddev/.webimageBuild
+.ddev/.webserver
+.ddev/db_snapshots
+.ddev/commands/web/*.example
+.ddev/commands/host/*.example
+
+# IDE / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Logs
 *.log
+
+# Database dumps (WICHTIG!)
+*.sql
+
+# Testing
+/phpunit.xml*.log
 .DS_Store
 .env
 .env.backup
