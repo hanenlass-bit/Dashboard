@@ -1,0 +1,123 @@
+#ddev-generated
+# If you remove the ddev-generated line above you
+# are responsible for maintaining this file. DDEV will not then
+# update it, for example if you add `additional_hostnames`, etc.
+
+http:
+  routers:
+    stackwatch-phpmyadmin-80-http:
+      entrypoints:
+        - http-8036
+      rule: HostRegexp(`^stackwatch\.ddev\.site$`)
+      
+      service: "stackwatch-phpmyadmin-80"
+      tls: false
+      # middlewares:
+      #   - "stackwatch-redirectHttps"
+    stackwatch-web-80-http:
+      entrypoints:
+        - http-80
+      rule: HostRegexp(`^stackwatch\.ddev\.site$`)
+      
+      service: "stackwatch-web-80"
+      tls: false
+      # middlewares:
+      #   - "stackwatch-redirectHttps"
+    stackwatch-web-8025-http:
+      entrypoints:
+        - http-8025
+      rule: HostRegexp(`^stackwatch\.ddev\.site$`)
+      
+      service: "stackwatch-web-8025"
+      tls: false
+      # middlewares:
+      #   - "stackwatch-redirectHttps"
+    stackwatch-xhgui-80-http:
+      entrypoints:
+        - http-8143
+      rule: HostRegexp(`^stackwatch\.ddev\.site$`)
+      
+      service: "stackwatch-xhgui-80"
+      tls: false
+      # middlewares:
+      #   - "stackwatch-redirectHttps"
+    
+    
+    stackwatch-phpmyadmin-80-https:
+      entrypoints:
+        - http-8037
+      rule: HostRegexp(`^stackwatch\.ddev\.site$`)
+      
+      service: "stackwatch-phpmyadmin-80"
+      
+      tls: true
+      
+    
+    
+    stackwatch-web-80-https:
+      entrypoints:
+        - http-443
+      rule: HostRegexp(`^stackwatch\.ddev\.site$`)
+      
+      service: "stackwatch-web-80"
+      
+      tls: true
+      
+    stackwatch-web-8025-https:
+      entrypoints:
+        - http-8026
+      rule: HostRegexp(`^stackwatch\.ddev\.site$`)
+      
+      service: "stackwatch-web-8025"
+      
+      tls: true
+      
+    
+    stackwatch-xhgui-80-https:
+      entrypoints:
+        - http-8142
+      rule: HostRegexp(`^stackwatch\.ddev\.site$`)
+      
+      service: "stackwatch-xhgui-80"
+      
+      tls: true
+      
+    
+
+  middlewares:
+    stackwatch-redirectHttps:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+  services:
+    stackwatch-phpmyadmin-80:
+      loadbalancer:
+        servers:
+          - url: http://ddev-stackwatch-phpmyadmin:80
+        
+    
+    stackwatch-web-80:
+      loadbalancer:
+        servers:
+          - url: http://ddev-stackwatch-web:80
+        
+    stackwatch-web-8025:
+      loadbalancer:
+        servers:
+          - url: http://ddev-stackwatch-web:8025
+        
+    
+    
+    stackwatch-xhgui-80:
+      loadbalancer:
+        servers:
+          - url: http://ddev-stackwatch-xhgui:80
+        
+    
+    
+
+tls:
+  certificates:
+    - certFile: /mnt/ddev-global-cache/traefik/certs/stackwatch.crt
+      keyFile: /mnt/ddev-global-cache/traefik/certs/stackwatch.key
